@@ -1,0 +1,237 @@
+/* ==========================================================================
+   WriteSpace — Design Tokens (CSS Custom Properties)
+   ==========================================================================
+
+   All color tokens are stored as SPACE-SEPARATED RGB CHANNELS so they are
+   alpha-capable.  Consume them with:
+
+       background: rgb(var(--color-surface) / 0.8);
+       border-color: rgb(var(--color-border) / 0.5);
+
+   This is the pattern Tailwind's /opacity modifier requires — a bare hex
+   variable CANNOT take a /opacity modifier and will crash the build.
+
+   Theme switching is driven by the data-theme attribute on <html>:
+
+       <html data-theme="dark">   ← dark mode (default)
+       <html data-theme="light">  ← light mode
+
+   The ThemeProvider component manages this attribute at runtime.
+   ========================================================================== */
+
+/* ──────────────────────────────────────────────────────────────────────────
+   1.  Semantic role tokens — LIGHT theme (default :root)
+   ────────────────────────────────────────────────────────────────────────── */
+
+:root {
+  /* ── Surface / background ── */
+  --color-background: 247 248 252;       /* #f7f8fc */
+  --color-surface: 255 255 255;          /* #ffffff */
+  --color-surface-raised: 255 255 255;   /* #ffffff */
+  --color-border: 230 233 242;           /* #e6e9f2 */
+  --color-foreground: 15 23 42;          /* #0f172a */
+  --color-foreground-muted: 100 116 139; /* #64748b */
+  --color-ring: 79 70 229;               /* primary-600 */
+
+  /* ── Primary scale: indigo-blue ── */
+  --color-primary-50: 238 242 255;
+  --color-primary-100: 224 231 255;
+  --color-primary-200: 199 210 254;
+  --color-primary-300: 165 180 252;
+  --color-primary-400: 129 140 248;
+  --color-primary-500: 99 102 241;
+  --color-primary-600: 79 70 229;
+  --color-primary-700: 67 56 202;
+  --color-primary-800: 55 48 163;
+  --color-primary-900: 49 46 129;
+  --color-primary-950: 30 27 75;
+
+  /* ── Secondary scale: violet-purple ── */
+  --color-secondary-50: 245 243 255;
+  --color-secondary-100: 237 233 254;
+  --color-secondary-200: 221 214 254;
+  --color-secondary-300: 196 181 253;
+  --color-secondary-400: 167 139 250;
+  --color-secondary-500: 139 92 246;
+  --color-secondary-600: 124 58 237;
+  --color-secondary-700: 109 40 217;
+  --color-secondary-800: 91 33 182;
+  --color-secondary-900: 76 29 149;
+  --color-secondary-950: 46 16 101;
+
+  /* ── Semantic status ── */
+  --color-success: 6 95 70;              /* foreground */
+  --color-success-bg: 209 250 229;       /* background */
+  --color-warning: 146 64 14;            /* foreground */
+  --color-warning-bg: 254 243 199;       /* background */
+  --color-error: 153 27 27;              /* foreground */
+  --color-error-bg: 254 226 226;         /* background */
+  --color-info: 30 64 175;               /* foreground */
+  --color-info-bg: 219 234 254;          /* background */
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   2.  Semantic role tokens — DARK theme
+   ────────────────────────────────────────────────────────────────────────── */
+
+[data-theme='dark'] {
+  /* ── Surface / background ── */
+  --color-background: 11 16 32;          /* #0b1020 */
+  --color-surface: 20 26 46;             /* #141a2e */
+  --color-surface-raised: 28 34 56;      /* #1c2238 */
+  --color-border: 42 51 80;              /* #2a3350 */
+  --color-foreground: 248 250 252;       /* #f8fafc */
+  --color-foreground-muted: 148 163 184; /* #94a3b8 */
+  --color-ring: 129 140 248;             /* primary-400 (brighter for dark) */
+
+  /* ── Primary scale: indigo-blue (adjusted for dark backgrounds) ── */
+  --color-primary-50: 30 27 75;
+  --color-primary-100: 49 46 129;
+  --color-primary-200: 55 48 163;
+  --color-primary-300: 67 56 202;
+  --color-primary-400: 79 70 229;
+  --color-primary-500: 99 102 241;
+  --color-primary-600: 129 140 248;
+  --color-primary-700: 165 180 252;
+  --color-primary-800: 199 210 254;
+  --color-primary-900: 224 231 255;
+  --color-primary-950: 238 242 255;
+
+  /* ── Secondary scale: violet-purple (adjusted for dark backgrounds) ── */
+  --color-secondary-50: 46 16 101;
+  --color-secondary-100: 76 29 149;
+  --color-secondary-200: 91 33 182;
+  --color-secondary-300: 109 40 217;
+  --color-secondary-400: 124 58 237;
+  --color-secondary-500: 139 92 246;
+  --color-secondary-600: 167 139 250;
+  --color-secondary-700: 196 181 253;
+  --color-secondary-800: 221 214 254;
+  --color-secondary-900: 237 233 254;
+  --color-secondary-950: 245 243 255;
+
+  /* ── Semantic status (dark-mode variants) ── */
+  --color-success: 52 211 153;           /* foreground */
+  --color-success-bg: 6 78 59;           /* background */
+  --color-warning: 252 211 77;           /* foreground */
+  --color-warning-bg: 120 53 15;         /* background */
+  --color-error: 252 165 165;            /* foreground */
+  --color-error-bg: 127 29 29;           /* background */
+  --color-info: 147 197 253;             /* foreground */
+  --color-info-bg: 30 58 138;            /* background */
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   3.  Base layer styles
+   ────────────────────────────────────────────────────────────────────────── */
+
+/* ── Body ── */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    Roboto, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: rgb(var(--color-foreground));
+  background-color: rgb(var(--color-background));
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Headings ── */
+h1,
+h2,
+h3,
+h4 {
+  margin: 0 0 0.5em;
+  font-weight: 700;
+  line-height: 1.2;
+  color: rgb(var(--color-foreground));
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 800;
+}
+
+h2 {
+  font-size: 1.875rem;
+}
+
+h3 {
+  font-size: 1.5rem;
+}
+
+h4 {
+  font-size: 1.25rem;
+}
+
+/* ── Links ── */
+a {
+  color: rgb(var(--color-primary-600));
+  text-decoration: none;
+  transition: color 150ms ease-out;
+}
+
+a:hover {
+  color: rgb(var(--color-primary-500));
+  text-decoration: underline;
+}
+
+[data-theme='dark'] a {
+  color: rgb(var(--color-primary-400));
+}
+
+[data-theme='dark'] a:hover {
+  color: rgb(var(--color-primary-300));
+}
+
+/* ── Selection ── */
+::selection {
+  background-color: rgb(var(--color-primary-600) / 0.25);
+  color: rgb(var(--color-foreground));
+}
+
+/* ── Input / Select / Textarea defaults ── */
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: rgb(var(--color-foreground));
+  background-color: rgb(var(--color-surface));
+  border: 1px solid rgb(var(--color-border));
+  border-radius: 12px;
+  padding: 0.5rem 0.75rem;
+  transition:
+    border-color 150ms ease-out,
+    box-shadow 150ms ease-out;
+  outline: none;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: rgb(var(--color-foreground-muted));
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: rgb(var(--color-primary-500));
+  box-shadow: 0 0 0 3px rgb(var(--color-ring) / 0.3);
+}
+
+/* ── Reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
